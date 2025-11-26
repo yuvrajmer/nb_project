@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NB</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        .header-nav1 {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .header-div1 {
+            display: flex;
+            width: 50%;
+
+        }
+
+        .header-div1-nb_logo {
+            height: 95px;
+            padding-left: 60px;
+        }
+
+        .header-div1-ul {
+            display: flex;
+            list-style: none;
+            gap: 65px;
+            font-size: 21px;
+            align-items: center;
+            margin-left: 100px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        .header-div1-ul li a {
+            text-decoration: none;
+            color: rgba(0, 0, 0, 0.662);
+            padding-bottom: 10px;
+        }
+
+        .header-div1-ul li a:hover {
+            color: #c30d0da7;
+            border-bottom: 2px solid #c30d0dbd;
+        }
+
+
+        .header-div2 {
+            width: 50%;
+            display: flex;
+            justify-content: end;
+            gap: 30px;
+            padding-right: 30px;
+        }
+
+        .header-div2-search_box {
+            height: 45px;
+            width: 190px;
+            border-radius: 4px;
+            padding-left: 10px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 19px;
+            margin-top: 23px;
+            margin-right: 20px;
+            border-color: rgba(0, 0, 0, 0.467);
+        }
+
+        .header-div2-icon_chart {
+            align-content: center;
+            font-size: 31px;
+
+        }
+
+        .header-div2-icon_user {
+            align-content: center;
+            font-size: 31px;
+
+        }
+
+        .header-div2-icon_menu {
+            align-content: center;
+            font-size: 31px;
+            display: none;
+        }
+
+        .header-nav2 ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            font-size: 19px;
+            color: rgba(0, 0, 0, 0.447);
+            gap: 50px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        .header-nav2 ul li a {
+            text-decoration: none;
+            color: rgba(0, 0, 0, 0.423);
+            padding-bottom: 8px;
+        }
+
+        .header-nav2 ul li a:hover {
+            color: rgba(0, 0, 0, 0.648);
+            border-bottom: 2px solid #2b2222a7;
+        }
+
+
+        /* SECTION-1 CSS*/
+
+
+        .video-section {
+            position: relative;
+            height: 78vh;
+            width: 80vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            margin: auto;
+            margin-top: 2vh;
+        }
+
+        .video-section video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .sec1-d1 {
+            position: relative;
+            z-index: 1;
+            width: 84vw;
+            height: 100%;
+            color: #000;
+        }
+
+        .sec1-d1 h1 {
+            margin-top: 28vh;
+            margin-left: 13vw;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 55px;
+            color: #000;
+        }
+
+        .sec1-d1 p {
+            margin-top: 3vh;
+            margin-left: 13vw;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 18px;
+            color: #000;
+        }
+
+        .btn {
+            margin-top: 2vh;
+            margin-left: 13vw;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: rgb(206, 38, 38);
+            color: #fff;
+        }
+
+        .btn:hover {
+            background-color: rgb(170, 30, 30);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            margin-left: 1vw;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgb(170, 30, 30);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+
+        /* SECTION-2 CSS*/
+
+
+        .sec2 {
+            margin-top: 10vh;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1vw;
+            width: 98%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .box {
+            position: relative;
+            height: 37vh;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            transition: background-color 0.4s ease;
+        }
+
+        .box h2 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Verdana', Geneva, Tahoma, sans-serif;
+            color: #fff;
+            font-size: 24px;
+            text-align: center;
+            z-index: 1;
+            transition: transform 0.3s ease, letter-spacing 0.3s ease;
+        }
+
+        /* Hover effects */
+        
+
+
+        /* SECTION-3 CSS*/
+
+
+        .trending-section {
+            margin-top: 15vh;
+            text-align: center;
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+            font-family: 'Verdana', Geneva, Tahoma, sans-serif;
+        }
+
+        .trending-title h4 {
+            font-size: 26px;
+            color: #111;
+            font-weight: 600;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            margin-bottom: 3vh;
+        }
+
+        .toggle-group {
+            background-color: #f1f1f1;
+            border-radius: 10px;
+            padding: 5px;
+            display: inline-flex;
+            gap: 10px;
+            margin-bottom: 5vh;
+        }
+
+        .toggle-button {
+            border: none;
+            background-color: transparent;
+            color: black;
+            padding: 10px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .toggle-button a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .toggle-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .toggle-button.active,
+        .toggle-button:focus {
+            background-color: white;
+            font-weight: bold;
+            outline: none;
+            box-shadow: 0 0 0 1px #ccc;
+        }
+
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1vw;
+            margin: auto;
+            width: 70vw;
+        }
+
+        .s3-img {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .s3-img img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: 0.3s ease;
+        }
+
+        .s3-img:hover img {
+            filter: blur(1px);
+            transform: scale(1.02);
+        }
+
+        .btn-overlay {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(206, 38, 38, 0.85);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .s3-img:hover .btn-overlay {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+
+        .s3-img p {
+            margin: 5px 0;
+            color: #111;
+            font-size: 15px;
+        }
+
+
+
+        /* SECTION-4 CSS*/
+
+
+        .shop-category {
+            margin-top: 23vh;
+            width: 70%;
+            margin-left: auto;
+            margin-right: auto;
+            font-family: 'Verdana', Geneva, Tahoma, sans-serif;
+        }
+
+        .s4-div1 h3 {
+            font-size: 30px;
+            color: #111;
+            font-weight: 600;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            margin-bottom: 2vh;
+            margin-left: 5px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1vw;
+            justify-items: center;
+        }
+
+        .s4-box {
+            text-align: center;
+            overflow: hidden;
+            cursor: pointer;
+            width: 100%;
+            max-width: 420px;
+            transition: transform 0.3s ease;
+        }
+
+
+        .img-wrapper {
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.4s ease;
+        }
+
+        .s4-box:hover .category-img {
+            transform: scale(1.08);
+        }
+
+        .category-link {
+            display: block;
+            margin-top: 2vh;
+            text-decoration: none;
+            color: #000;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .category-link:hover {
+            color: rgb(206, 38, 38);
+        }
+
+
+        /* SECTION-5 CSS*/
+
+
+        .sec5 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 5vh;
+            flex-wrap: wrap;
+            /* makes it responsive */
+            background-color: #fff;
+        }
+
+        .sec5-d2 {
+            height: 84vh;
+            width: 34vw;
+            background-color: rgb(228, 213, 202);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 6vw;
+        }
+
+        .sec5-d2 h1 {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 3rem;
+            color: #000;
+            margin-bottom: 2vh;
+        }
+
+        .sec5-d2 p {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            color: #000;
+            margin-bottom: 3vh;
+        }
+
+        .shop-btn {
+            background-color: rgb(206, 38, 38);
+            color: #fff;
+            height: 45px;
+            width: 160px;
+            border: none;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            cursor: pointer;
+            transition: 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .shop-btn:hover {
+            background-color: rgb(170, 20, 20);
+        }
+
+        .sec5-d1 {
+            background-image: url("https://www.newbalance.com/dw/image/v2/AAGI_PRD/on/demandware.static/-/Library-Sites-NBUS-NBCA/default/dw0a16e70f/images/page-designer/2025/BTS/Comp_A/NB-3811_Comp_A_RunFast_Mobile.jpg?sw=991&sfrm=jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            height: 84vh;
+            width: 51vw;
+            border-radius: 0;
+        }
+
+
+        /* SECTION-6 CSS*/
+
+
+        .recommended-section {
+            margin-top: 15vh;
+
+        }
+
+        .recommended-title {
+            font-size: 1.8rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin-bottom: 3vh;
+            color: #000;
+        }
+
+        /* Container for products */
+        .recommended-container {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 2vh;
+        }
+
+        /* Hide scrollbar (optional aesthetic choice) */
+        .recommended-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .recommended-container::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+
+        .recommended-container::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+
+        /* Individual product box */
+        .rec-box {
+            flex: 0 0 220px;
+            /* width of each card */
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .rec-box:hover {
+            transform: translateY(-5px);
+        }
+
+
+        .rec-img-wrapper {
+            overflow: hidden;
+            border-radius: 8px;
+            aspect-ratio: 1 / 1;
+        }
+
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .rec-box:hover .product-img {
+            transform: scale(1.08);
+        }
+
+        /* Text styling */
+        .rec-box p {
+            margin: 8px 0;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+
+        /* -------------------------------
+   SECTION 7 - Text Center
+--------------------------------*/
+        .section7 {
+            display: flex;
+            justify-content: center;
+            padding: 60px 20px 30px;
+        }
+
+        .section7 p {
+            max-width: 900px;
+            text-align: center;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 1.1rem;
+            color: #222;
+        }
+
+        /* -------------------------------
+   SECTION 8 - Subscribe
+--------------------------------*/
+        .section8 {
+            background-color: #050505;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .subscribe-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .subscribe-box p {
+            margin: 0;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        .subscribe-box button {
+            background-color: rgb(191, 21, 21);
+            color: #ccc;
+            border: none;
+            padding: 10px 25px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .subscribe-box button:hover {
+            background-color: rgb(218, 28, 28);
+            color: #fff;
+        }
+
+        /* -------------------------------
+   FOOTER
+--------------------------------*/
+        .custom-footer {
+            background-color: #f5f5f5;
+            padding: 60px 20px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+            gap: 40px;
+        }
+
+        /* Footer links section */
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links strong {
+            font-size: 1.1rem;
+            color: #000;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #222;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: rgb(191, 21, 21);
+        }
+
+        /* About + Logo section */
+        .footer-about {
+            max-width: 350px;
+        }
+
+        .footer-about h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-about img {
+            width: 70px;
+            margin: 10px 0;
+        }
+
+        .footer-about p {
+            font-size: 0.9rem;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            color: #000;
+            margin-right: 12px;
+            font-size: 1.2rem;
+            transition: color 0.2s ease;
+        }
+
+        .social-icons a:hover {
+            color: rgb(191, 21, 21);
+        }
+
+
+        /*Media Quary*/
+
+        @media(max-width:1150px) {
+            .header-div2-icon_menu {
+                display: block;
+            }
+
+            .header-div1-ul {
+                display: none;
+            }
+
+            .sec2 {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2vw;
+            }
+
+            .box {
+                height: 35vh;
+            }
+
+            .box h2 {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+
+            .sec5-d1,
+            .sec5-d2 {
+                width: 100%;
+                height: 60vh;
+            }
+
+            .sec5-d2 {
+                padding: 5vh 5vw;
+                align-items: center;
+                text-align: center;
+            }
+
+            .sec5-d2 h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .video-section {
+                width: 100%;
+            }
+
+            .sec1-d1 h1 {
+                font-size: 45px;
+                margin-left: 13vw;
+                margin-top: 25vh;
+            }
+
+            .sec1-d1 p {
+                margin-left: 13vw;
+                font-size: 16px;
+            }
+
+            .trending-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3vw;
+            }
+
+            .btn-overlay {
+                top: 40%;
+            }
+
+
+
+        }
+
+
+
+        @media (max-width: 768px) {
+            .sec1-d1 h1 {
+                font-size: 36px;
+                margin-top: 20vh;
+            }
+
+            .sec1-d1 p {
+                font-size: 15px;
+            }
+
+            .btn {
+                font-size: 15px;
+                padding: 10px 20px;
+            }
+
+            .s4-div1 h3 {
+                font-size: 5vw;
+            }
+
+            .sec5-d2 h1 {
+                font-size: 2rem;
+            }
+
+            .sec5-d2 p {
+                font-size: 0.95rem;
+            }
+
+            .shop-btn {
+                width: 140px;
+                height: 40px;
+            }
+
+            .recommended-section {
+                padding: 0 3vw;
+            }
+
+            .rec-box {
+                flex: 0 0 180px;
+            }
+
+            .recommended-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media(max-width:675px) {
+            .header-div1-nb_logo {
+                height: 90px;
+                padding-left: 10vw;
+            }
+
+            .header-div2-search_box {
+                display: none;
+            }
+
+            .header-div2-icon_chart {
+                font-size: 26px;
+            }
+
+            .header-div2-icon_user {
+                font-size: 26px;
+            }
+
+            .header-div2-icon_menu {
+                font-size: 26px;
+            }
+
+            .header-nav2 ul {
+                font-size: 17px;
+                gap: 35px;
+            }
+        }
+
+
+
+        @media (max-width: 480px) {
+            .video-section {
+                height: 70vh;
+            }
+
+            .sec1-d1 {
+                width: 90vw;
+            }
+
+            .sec1-d1 h1 {
+                font-size: 28px;
+                margin-left: 8vw;
+                margin-top: 18vh;
+            }
+
+            .sec1-d1 p {
+                margin-left: 8vw;
+                font-size: 14px;
+            }
+
+            .btn {
+                display: block;
+                margin: 2vh 8vw 0;
+                width: 45%;
+                font-size: 14px;
+            }
+
+            .btn-secondary {
+                margin-left: 8vw;
+            }
+
+            .box {
+                height: 180px;
+            }
+
+            .box h2 {
+                font-size: 17px;
+            }
+
+            .btn-overlay {
+
+                top: 35%;
+                left: 50%;
+                height: 20px;
+                transform: translate(-50%, -50%);
+                background-color: rgba(206, 38, 38, 0.85);
+                color: white;
+                padding: 5px 10px;
+                border-radius: 6px;
+                font-size: 8px;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                opacity: 0;
+                transition: opacity 0.3s ease, transform 0.3s ease;
+                cursor: pointer;
+                text-decoration: none;
+            }
+
+            .shop-category {
+                margin-top: 15vh;
+            }
+
+            .category-link {
+                margin-top: 3px;
+                font-size: 8px;
+            }
+
+            .sec5 {
+                flex-direction: column;
+            }
+
+            .sec5-d1,
+            .sec5-d2 {
+                width: 100%;
+                height: auto;
+            }
+
+            .sec5-d2 h1 {
+                font-size: 1.8rem;
+            }
+
+            .rec-box {
+                flex: 0 0 150px;
+            }
+
+            .recommended-title {
+                font-size: 1.4rem;
+                text-align: center;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <nav class="header-nav1">
+            <div class="header-div1">
+                <img class="header-div1-nb_logo"
+                    src="https://logoeps.com/wp-content/uploads/2012/05/new-balance-logo-vector-01.png">
+                <ul class="header-div1-ul">
+                    <li><a href="new.html">New</a></li>
+                    <li><a href="men.html">Men</a></li>
+                    <li><a href="women.html">Women</a></li>
+                    <li><a href="kids.html">Kids</a></li>
+                    <li><a href="">Sale</a></li>
+                </ul>
+            </div>
+            <div class="header-div2">
+                <input class="header-div2-search_box" type="search" placeholder="Search">
+                <a class="header-div2-icon_chart"><i class="fa-solid fa-cart-shopping fa-fade"></i></a>
+                <a class="header-div2-icon_user"><i class="fa-solid fa-user"></i></a>
+                <a class="header-div2-icon_menu"><i class="fa-solid fa-bars"></i></a>
+            </div>
+        </nav>
+
+        <nav class="header-nav2">
+            <ul>
+                <li><a href="">Shoes</a></li>
+                <li><a href="">Clothing</a></li>
+                <li><a href="">Accessories</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- SECTION-1 -->
+
+
+    <section class="video-section">
+        <video autoplay muted loop playsinline>
+            <source src="https://nb.scene7.com/is/content/NB/NB-5882_Syd_9060_Rebel_16x9_15s_sfra" type="video/mp4">
+        </video>
+
+        <div class="sec1-d1">
+            <h1>The 574</h1>
+            <p>Worn by anyone.</p>
+            <button class="btn">Shop Adult</button>
+            <button class="btn btn-secondary">Shop Kids</button>
+        </div>
+    </section>
+
+
+    <!-- SECTION-2 -->
+
+
+    <section class="sec2">
+        <div class="box"
+            style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm4e7g172vEfolmf3d3wQEYmmam65etxwujQ&s');">
+            <h2>Shoes</h2>
+        </div>
+        <div class="box"
+            style="background-image: url('https://www.newbalance.com/dw/image/v2/AAGI_PRD/on/demandware.static/-/Library-Sites-NBUS-NBCA/default/dw3a49bfc9/images/page-designer/2024/July/16757_Comp_E_Image1.jpg?sw=991&sfrm=jpg');">
+            <h2>Clothing</h2>
+        </div>
+        <div class="box"
+            style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs-uIid6ynMNplgXW-dPFbljAdQq9io1QZWg&s');">
+            <h2>Accessories</h2>
+        </div>
+        <div class="box"
+            style="background-image: url('https://www.newbalance.com.my/dw/image/v2/AASX_PRD/on/demandware.static/-/Library-Sites-APAC/default/dw4ed684d7/2024_images/PDP_Banner/MR530SGB_117.jpg?sw=991&sfrm=jpg');">
+            <h2>New Arrivals</h2>
+        </div>
+    </section>
+
+
+    <!-- SECTION-3 -->
+
+
+    <section class="trending-section">
+        <div class="trending-title">
+            <h4>What's Trending</h4>
+        </div>
+
+        <!-- Toggle Buttons -->
+        <div class="toggle-group">
+            <button class="toggle-button"><a href="women.html">Women</a></button>
+            <button class="toggle-button"><a href="#">Men</a></button>
+            <button class="toggle-button"><a href="#">Kids</a></button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="trending-grid">
+            <div class="s3-img">
+                <img src="./gallery/img2 (3).png" alt="FuelCell Rebel v5">
+                <a href="product1.html" class="btn-overlay">Shop Now</a>
+                <p style="color: brown;"><b>New</b></p>
+                <p><b>FuelCell Rebel v5</b></p>
+                <p>Women's</p>
+                <p><b>$139.99</b></p>
+            </div>
+
+            <div class="s3-img">
+                <img src="./gallery/img2 (5).png" alt="Coastal Fleece Crew">
+                <a href="product1.html" class="btn-overlay">Shop Now</a>
+                <p><b>Coastal Fleece Crew</b></p>
+                <p>Women's</p>
+                <p><b>$59.99 - $79.99</b></p>
+            </div>
+
+            <div class="s3-img">
+                <img src="./gallery/img2 (4).png" alt="471 Unisex">
+                <a href="product1.html" class="btn-overlay">Shop Now</a>
+                <p><b>471</b></p>
+                <p>Unisex</p>
+                <p><b>$74.99 - $109.99</b></p>
+            </div>
+
+            <div class="s3-img">
+                <img src="./gallery/img2 (1).png" alt="Coastal Fleece Pant">
+                <a href="product1.html" class="btn-overlay">Shop Now</a>
+                <p style="color: brown;"><b>Best Seller</b></p>
+                <p><b>Coastal Fleece Pant</b></p>
+                <p>Women's</p>
+                <p><b>$79.99</b></p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SECTION-4 -->
+
+
+    <section class="shop-category">
+        <div class="s4-div1">
+            <h3>Shop by Category</h3>
+        </div>
+
+        <div class="category-grid">
+            <div class="s4-box">
+                <div class="img-wrapper">
+                    <img src="./gallery/img1 (1).png" alt="Graphic Shop" class="category-img">
+                </div>
+                <a href="#" class="category-link"><b>Graphic Shop</b></a>
+            </div>
+
+            <div class="s4-box">
+                <div class="img-wrapper">
+                    <img src="./gallery/img1 (3).png" alt="Matching Sets" class="category-img">
+                </div>
+                <a href="#" class="category-link"><b>Matching Sets</b></a>
+            </div>
+
+            <div class="s4-box">
+                <div class="img-wrapper">
+                    <img src="./gallery/img1 (2).png" alt="Kids" class="category-img">
+                </div>
+                <a href="#" class="category-link"><b>Kids</b></a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SECTION-5 -->
+
+
+    <section class="sec5">
+        <div class="sec5-d2">
+            <h1>We're back.</h1>
+            <p>Modern favorites for the new school year.</p>
+            <button type="button" class="shop-btn">Shop Kids</button>
+        </div>
+
+        <div class="sec5-d1"></div>
+    </section>
+
+
+    <!-- SECTION-6 -->
+
+
+    <section class="recommended-section">
+        <h3 class="recommended-title">Recommended for you</h3>
+
+        <div class="recommended-container">
+            <div class="rec-box">
+                <div class="rec-img-wrapper">
+                    <img src="https://nb.scene7.com/is/image/NB/u530esa_nb_02_i?$pdpflexf2$&wid=464&hei=464"
+                        alt="Unisex" class="product-img">
+                </div>
+                <p>Unisex</p>
+                <p><b>$99.99</b></p>
+            </div>
+
+            <div class="rec-box">
+                <div class="rec-img-wrapper">
+                    <img src="https://nb.scene7.com/is/image/NB/wfcprcs5_nb_02_i?$pdpflexf2$&wid=464&hei=464"
+                        alt="Women's" class="product-img">
+                </div>
+                <p>Women's</p>
+                <p><b>$119.99</b></p>
+            </div>
+
+            <div class="rec-box">
+                <div class="rec-img-wrapper">
+                    <img src="https://nb.scene7.com/is/image/NB/ws327nkd_nb_02_i?$pdpflexf2$&wid=464&hei=464"
+                        alt="Women's" class="product-img">
+                </div>
+                <p>Women's</p>
+                <p><b>$99.99</b></p>
+            </div>
+
+            <div class="rec-box">
+                <div class="rec-img-wrapper">
+                    <img src="https://nb.scene7.com/is/image/NB/waristm4_nb_02_i?$pdpflexf2$&wid=464&hei=464"
+                        alt="Women's" class="product-img">
+                </div>
+                <p>Women's</p>
+                <p><b>$74.99</b></p>
+            </div>
+
+            <div class="rec-box">
+                <div class="rec-img-wrapper">
+                    <img src="https://nb.scene7.com/is/image/NB/u740sf2_nb_02_i?$pdpflexf2$&wid=464&hei=464"
+                        alt="Unisex" class="product-img">
+                </div>
+                <p>Unisex</p>
+                <p><b>$94.99 - $109.99</b></p>
+            </div>
+
+            <div class="rec-box">
+                <div class="rec-img-wrapper">
+                    <img src="https://nb.scene7.com/is/image/NB/w680cb8_nb_02_i?$pdpflexf2$&wid=464&hei=464"
+                        alt="Women's" class="product-img">
+                </div>
+                <p>Women's</p>
+                <p><b>$79.99</b></p>
+            </div>
+
+            <div class="rec-box">
+                <div class="rec-img-wrapper">
+                    <img src="https://nb.scene7.com/is/image/NB/u530esa_nb_02_i?$pdpflexf2$&wid=464&hei=464"
+                        alt="Unisex" class="product-img">
+                </div>
+                <p>Unisex</p>
+                <p><b>$99.99</b></p>
+            </div>
+
+            <div class="rec-box">
+                <div class="rec-img-wrapper">
+                    <img src="https://nb.scene7.com/is/image/NB/wfcprcs5_nb_02_i?$pdpflexf2$&wid=464&hei=464"
+                        alt="Women's" class="product-img">
+                </div>
+                <p>Women's</p>
+                <p><b>$119.99</b></p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SECTION 7 -->
+    <section class="section7">
+        <p>
+            Discover the perfect blend of timeless style, quality, and performance.
+            Shop New Balance shoes, sneakers, and athletic wear.
+        </p>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section class="section8">
+        <div class="subscribe-box">
+            <p>Be the first to know about new arrivals</p>
+            <button>Sign Up</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="custom-footer">
+        <div class="footer-main">
+            <div class="footer-links">
+                <ul>
+                    <li><strong>Help</strong></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Start a return</a></li>
+                    <li><a href="#">Track your order</a></li>
+                    <li><a href="#">Become a member</a></li>
+                    <li><a href="#">Size guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+                <ul>
+                    <li><strong>About Us</strong></li>
+                    <li><a href="#">Our purpose</a></li>
+                    <li><a href="#">Responsible leadership</a></li>
+                    <li><a href="#">New Balance Foundation</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">The TRACK at New Balance</a></li>
+                    <li><a href="#">Press box</a></li>
+                    <li><a href="#">Medical Plan information</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-about">
+                <h3>Fearlessly Independent</h3>
+                <img src="https://logoeps.com/wp-content/uploads/2012/05/new-balance-logo-vector-01.png"
+                    alt="New Balance Logo">
+                <p>
+                    Independent since 1906, we empower people through sport and craftsmanship to create
+                    positive change in communities around the world.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>

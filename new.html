@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Balance - New Arrivals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        .header-nav1 {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .header-div1 {
+            display: flex;
+            width: 50%;
+
+        }
+
+        .header-div1-nb_logo {
+            height: 95px;
+            padding-left: 60px;
+        }
+
+        .header-div1-ul {
+            display: flex;
+            list-style: none;
+            gap: 65px;
+            font-size: 21px;
+            align-items: center;
+            margin-left: 100px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        .header-div1-ul li a {
+            text-decoration: none;
+            color: rgba(0, 0, 0, 0.662);
+            padding-bottom: 10px;
+        }
+
+        .header-div1-ul li a:hover {
+            color: #c30d0da7;
+            border-bottom: 2px solid #c30d0dbd;
+        }
+
+
+        .header-div2 {
+            width: 50%;
+            display: flex;
+            justify-content: end;
+            gap: 30px;
+            padding-right: 30px;
+        }
+
+        .header-div2-search_box {
+            height: 45px;
+            width: 190px;
+            border-radius: 4px;
+            padding-left: 10px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 19px;
+            margin-top: 23px;
+            margin-right: 20px;
+            border-color: rgba(0, 0, 0, 0.467);
+        }
+
+        .header-div2-icon_chart {
+            align-content: center;
+            font-size: 31px;
+
+        }
+
+        .header-div2-icon_user {
+            align-content: center;
+            font-size: 31px;
+
+        }
+
+        .header-div2-icon_menu {
+            align-content: center;
+            font-size: 31px;
+            display: none;
+        }
+
+        .header-nav2 ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            font-size: 19px;
+            color: rgba(0, 0, 0, 0.447);
+            gap: 50px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        .header-nav2 ul li a {
+            text-decoration: none;
+            color: rgba(0, 0, 0, 0.423);
+            padding-bottom: 8px;
+        }
+
+        .header-nav2 ul li a:hover {
+            color: rgba(0, 0, 0, 0.648);
+            border-bottom: 2px solid #2b2222a7;
+        }
+
+        /* Section-1 */
+        .sec-1 {
+            margin-top: 17vh;
+            margin-left: 180px;
+        }
+
+        .sec-1 h6 {
+            font-size: 0.9rem;
+        }
+
+        .sec-1 h4 {
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+
+        .sec-1 .btn {
+            padding: 8px 12px;
+            border: 1px solid #aaa;
+            background: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .sec-1 .btn:hover {
+            background-color: rgb(231, 46, 46);
+            color: white;
+            border-color: rgb(231, 46, 46);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            margin-left: 70%;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 160px;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f2f2f2;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Product Sections */
+        section.products {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            width: 80%;
+        }
+
+        .box {
+            margin-bottom: 40px;
+            background-color: white;
+            text-align: left;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .img-container {
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .img-container img {
+            width: 100%;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            cursor: pointer;
+        }
+
+        .img-container img:hover {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .box h6 {
+            color: rgb(164, 105, 27);
+            margin-top: 8px;
+        }
+
+        .box p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-top: 5px;
+        }
+
+        .btn-danger {
+            background-color: rgb(191, 21, 21);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-top: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger:hover {
+            background-color: rgb(150, 18, 18);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f8f8f8;
+            padding: 60px 8%;
+        }
+
+        footer .footer-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            justify-content: space-between;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin: 8px 0;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #111;
+            font-size: 0.95rem;
+        }
+
+        footer a:hover {
+            color: rgb(231, 46, 46);
+        }
+
+        footer .social a {
+            color: #111;
+            font-size: 1.2rem;
+            margin-right: 12px;
+        }
+
+        footer .social a:hover {
+            color: rgb(231, 46, 46);
+        }
+
+        /* Signup bar */
+        .signup {
+            background-color: #050505;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 80px;
+        }
+
+        .signup button {
+            background-color: rgb(191, 21, 21);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .signup button:hover {
+            background-color: rgb(150, 18, 18);
+        }
+
+        /* Responsive */
+
+         @media(max-width:1150px) {
+            .header-div2-icon_menu {
+                display: block;
+            }
+
+            .header-div1-ul {
+                display: none;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+           
+
+            nav {
+                
+                gap: 10px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .sec-1 {
+                margin-left: 40px;
+                margin-top: 70px;
+            }
+
+            .dropdown {
+                margin-left: 0;
+
+            }
+
+            .grid {
+                width: 90%;
+            }
+
+            footer .footer-top {
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width:675px) {
+            .header-div1-nb_logo {
+                height: 90px;
+                padding-left: 10vw;
+            }
+
+            .header-div2-search_box {
+                display: none;
+            }
+
+            .header-div2-icon_chart {
+                font-size: 26px;
+            }
+
+            .header-div2-icon_user {
+                font-size: 26px;
+            }
+
+            .header-div2-icon_menu {
+                font-size: 26px;
+            }
+
+            .header-nav2 ul {
+                font-size: 17px;
+                gap: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="header-nav1">
+            <div class="header-div1">
+                <img class="header-div1-nb_logo"
+                    src="https://logoeps.com/wp-content/uploads/2012/05/new-balance-logo-vector-01.png">
+                <ul class="header-div1-ul">
+                    <li><a href="new.html">New</a></li>
+                    <li><a href="men.html">Men</a></li>
+                    <li><a href="women.html">Women</a></li>
+                    <li><a href="kids.html">Kids</a></li>
+                    <li><a href="">Sale</a></li>
+                </ul>
+            </div>
+            <div class="header-div2">
+                <input class="header-div2-search_box" type="search" placeholder="Search">
+                <a class="header-div2-icon_chart"><i class="fa-solid fa-cart-shopping fa-fade"></i></a>
+                <a class="header-div2-icon_user"><i class="fa-solid fa-user"></i></a>
+                <a class="header-div2-icon_menu"><i class="fa-solid fa-bars"></i></a>
+            </div>
+        </nav>
+
+        <nav class="header-nav2">
+            <ul>
+                <li><a href="">Shoes</a></li>
+                <li><a href="">Clothing</a></li>
+                <li><a href="">Accessories</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="sec-1">
+        <h6>New</h6>
+        <h4><b>New NB Gear</b></h4>
+        <button class="btn"><i class="fa-solid fa-sliders"></i> Show Filters</button>
+        <div class="dropdown">
+            <button class="btn">Sort ▼</button>
+            <div class="dropdown-content">
+                <a href="#">New Arrivals</a>
+                <a href="#">Price (Low-High)</a>
+                <a href="#">Price (High-Low)</a>
+                <a href="#">Most Popular</a>
+                <a href="#">Featured</a>
+                <a href="#">Availability</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid Example -->
+    <section class="products">
+        <div class="grid">
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/m86014c_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>Fresh Foam X 860v14</b><br>Men's Running<br>$139.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/ws327lca_nb_05_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>Coming soon</b></h6>
+                <p><b>327</b><br>Women's Lifestyle<br>$99.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/bb480pen_nb_05_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>480</b><br>Unisex Lifestyle<br>$89.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/lakb0260sru_nb_70_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>Runners Aren't Normal T-Shirt</b><br>Kids' Big Kids (Size 7Y - 16Y)<br>$27.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/bb480pen_nb_05_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>480</b><br>Unisex Lifestyle<br>$89.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/u9060aub_nb_07_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>9060</b><br>Unisex Lifestyle<br>$149.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/w86014e_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>Fresh Foam X 860v14</b><br>Women's Running <br>$139.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/rx40cm1_nb_05_i?$pdpflexf22x$&qlt=80&fmt=webp&wid=880&hei=880">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>Made in USA RX40</b> <br> Unisex Running <br>$69.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/gkrava2_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>Rave Run v2 Lace</b> <br> Kids' Little Kids (Size 3.5 - 7) <br>$54.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/lakg0203bis_nb_30_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>Flower Shoe Graphic Crew</b> <br> Kids' Big Kids (Size 7Y - 16Y) <br>$49.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/lakg0141bk_nb_70_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>Stacked Floral Graphic T-Shirt</b> <br> Kid's<br>$22.99 <br> <s>$29.99</s></p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/ws327lca_nb_05_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>Coming soon</b></h6>
+                <p><b>327</b> <br>Women's Lifestyle <br>$99.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+             <div class="box">
+                <div class="img-container"><img
+                    src="https://nb.scene7.com/is/image/NB/nm1010ns_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>NB Numeric Tiago Lemos</b> <br>Unisex Skateboarding<br>$109.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+            <div class="box">
+                <div class="img-container">
+                <img src="https://nb.scene7.com/is/image/NB/nm808lbw_nb_05_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>NB Numeric Tiago Lemos 808 Lite</b> <br> Unisex Skateboarding<br>$94.99 <br> <s>$29.99</s></p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                <img src="https://nb.scene7.com/is/image/NB/mfcxly5_nb_15_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <p><b>FuelCell Rebel v5</b> <br>Men's Running<br>$139.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                <img src="https://nb.scene7.com/is/image/NB/ms41fep2_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <p><b>442 ELITE FG V2</b> <br>Unisex Soccer<br>$99.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="signup">
+        <p>Be the first to know about new arrivals</p>
+        <button><b>Sign Up</b></button>
+    </div>
+
+    <footer>
+        <div class="footer-top">
+            <div>
+                <ul>
+                    <li><strong>Help</strong></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Start a return</a></li>
+                    <li><a href="#">Track your order</a></li>
+                    <li><a href="#">Size guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <ul>
+                    <li><strong>About Us</strong></li>
+                    <li><a href="#">Our purpose</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press box</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Fearlessly Independent</h4>
+                <img src="https://logoeps.com/wp-content/uploads/2012/05/new-balance-logo-vector-01.png" width="60">
+                <p class="small">Independent since 1906, we empower people through sport and craftsmanship.</p>
+                <div class="social">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

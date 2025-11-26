@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Balance - New Arrivals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        .header-nav1 {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .header-div1 {
+            display: flex;
+            width: 50%;
+
+        }
+
+        .header-div1-nb_logo {
+            height: 95px;
+            padding-left: 60px;
+        }
+
+        .header-div1-ul {
+            display: flex;
+            list-style: none;
+            gap: 65px;
+            font-size: 21px;
+            align-items: center;
+            margin-left: 100px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        .header-div1-ul li a {
+            text-decoration: none;
+            color: rgba(0, 0, 0, 0.662);
+            padding-bottom: 10px;
+        }
+
+        .header-div1-ul li a:hover {
+            color: #c30d0da7;
+            border-bottom: 2px solid #c30d0dbd;
+        }
+
+
+        .header-div2 {
+            width: 50%;
+            display: flex;
+            justify-content: end;
+            gap: 30px;
+            padding-right: 30px;
+        }
+
+        .header-div2-search_box {
+            height: 45px;
+            width: 190px;
+            border-radius: 4px;
+            padding-left: 10px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 19px;
+            margin-top: 23px;
+            margin-right: 20px;
+            border-color: rgba(0, 0, 0, 0.467);
+        }
+
+        .header-div2-icon_chart {
+            align-content: center;
+            font-size: 31px;
+
+        }
+
+        .header-div2-icon_user {
+            align-content: center;
+            font-size: 31px;
+
+        }
+
+        .header-div2-icon_menu {
+            align-content: center;
+            font-size: 31px;
+            display: none;
+        }
+
+        .header-nav2 ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            font-size: 19px;
+            color: rgba(0, 0, 0, 0.447);
+            gap: 50px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        .header-nav2 ul li a {
+            text-decoration: none;
+            color: rgba(0, 0, 0, 0.423);
+            padding-bottom: 8px;
+        }
+
+        .header-nav2 ul li a:hover {
+            color: rgba(0, 0, 0, 0.648);
+            border-bottom: 2px solid #2b2222a7;
+        }
+
+        /* Section-1 */
+        .category-label {
+            font-size: 16px;
+            margin-bottom: 6px;
+            margin: 0px 7vw;
+        }
+
+        /* Bold Men heading */
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            margin: 0px 7vw;
+        }
+
+        /* Container for the 3 images */
+
+
+        .categories-container {
+            display: flex;
+            margin: 0px 7vw;
+            gap: 20px;
+            margin-bottom: 25px;
+            height: 270px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            /* iOS momentum scrolling */
+        }
+
+        /* hide default scrollbar for webkit browsers */
+        .categories-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .categories-container::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+        }
+
+        .category-card {
+            flex: 0 0 80%;
+            /* on small screens show partial of second card */
+            max-width: 400px;
+            background-color: #b0b0b0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 4px;
+            user-select: none;
+        }
+
+        .category-card img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            background: #b0b0b0;
+        }
+
+        /* White text overlay centered */
+        .category-text {
+            position: absolute;
+            color: white;
+            font-size: 28px;
+            font-weight: 400;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Buttons container */
+        .buttons-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-left:7vw;
+            margin-right: 9vw;
+        }
+
+        button {
+            font-size: 14px;
+            padding: 8px 14px;
+            border: 1px solid #666;
+            background: white;
+            color: #333;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            user-select: none;
+        }
+
+        button svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        button:focus {
+            outline: 2px solid #000;
+            outline-offset: 2px;
+        }
+
+        /* Sort button arrow */
+        .sort-arrow {
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid currentColor;
+            display: inline-block;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+
+        /* Product Sections */
+        section.products {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            width: 80%;
+        }
+
+        .box {
+            margin-bottom: 40px;
+            background-color: white;
+            text-align: left;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .img-container {
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .img-container img {
+            width: 100%;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            cursor: pointer;
+        }
+
+        .img-container img:hover {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .box h6 {
+            color: rgb(164, 105, 27);
+            margin-top: 8px;
+        }
+
+        .box p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-top: 5px;
+        }
+
+        .btn-danger {
+            background-color: rgb(191, 21, 21);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-top: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger:hover {
+            background-color: rgb(150, 18, 18);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f8f8f8;
+            padding: 60px 8%;
+        }
+
+        footer .footer-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            justify-content: space-between;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin: 8px 0;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #111;
+            font-size: 0.95rem;
+        }
+
+        footer a:hover {
+            color: rgb(231, 46, 46);
+        }
+
+        footer .social a {
+            color: #111;
+            font-size: 1.2rem;
+            margin-right: 12px;
+        }
+
+        footer .social a:hover {
+            color: rgb(231, 46, 46);
+        }
+
+        /* Signup bar */
+        .signup {
+            background-color: #050505;
+            color: white;
+            text-align: center;
+            padding: 15px 0px;
+            margin-top: 80px;
+        }
+
+        .singupbtn {
+            background-color: rgb(191, 21, 21);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: auto;
+            margin-top: 10px;
+        }
+
+        .singupbtn:hover {
+            background-color: rgb(150, 18, 18);
+        }
+
+        /* Responsive */
+
+        @media(max-width:1150px) {
+            .header-div2-icon_menu {
+                display: block;
+            }
+
+            .header-div1-ul {
+                display: none;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+
+
+            nav {
+                gap: 10px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .sec-1 {
+                margin-left: 40px;
+                margin-top: 70px;
+            }
+
+            .dropdown {
+                margin-left: 0;
+
+            }
+
+            .grid {
+                width: 90%;
+            }
+
+            footer .footer-top {
+                flex-direction: column;
+            }
+
+            
+        }
+
+        @media(max-width:675px) {
+            .header-div1-nb_logo {
+                height: 90px;
+                padding-left: 10vw;
+            }
+
+            .header-div2-search_box {
+                display: none;
+            }
+
+            .header-div2-icon_chart {
+                font-size: 26px;
+            }
+
+            .header-div2-icon_user {
+                font-size: 26px;
+            }
+
+            .header-div2-icon_menu {
+                font-size: 26px;
+            }
+
+            .header-nav2 ul {
+                font-size: 17px;
+                gap: 35px;
+            }
+
+            
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="header-nav1">
+            <div class="header-div1">
+                <img class="header-div1-nb_logo"
+                    src="https://logoeps.com/wp-content/uploads/2012/05/new-balance-logo-vector-01.png">
+                <ul class="header-div1-ul">
+                    <li><a href="new.html">New</a></li>
+                    <li><a href="men.html">Men</a></li>
+                    <li><a href="women.html">Women</a></li>
+                    <li><a href="kids.html">Kids</a></li>
+                    <li><a href="">Sale</a></li>
+                </ul>
+            </div>
+            <div class="header-div2">
+                <input class="header-div2-search_box" type="search" placeholder="Search">
+                <a class="header-div2-icon_chart"><i class="fa-solid fa-cart-shopping fa-fade"></i></a>
+                <a class="header-div2-icon_user"><i class="fa-solid fa-user"></i></a>
+                <a class="header-div2-icon_menu"><i class="fa-solid fa-bars"></i></a>
+            </div>
+        </nav>
+
+        <nav class="header-nav2">
+            <ul>
+                <li><a href="">Shoes</a></li>
+                <li><a href="">Clothing</a></li>
+                <li><a href="">Accessories</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="category-label">Men</div>
+    <h1>Men</h1>
+    <div class="categories-container" role="list">
+        <div class="category-card" role="listitem" aria-label="Shoes category">
+            <img src="https://nb.scene7.com/is/image/NB/wt53550mbk_nb_70_i?$pdpflexf22x$&qlt=80&fmt=webp&wid=880&hei=880"
+                alt="Black shoe" />
+            <div class="category-text">Shoes</div>
+        </div>
+        <div class="category-card" role="listitem" aria-label="Clothing category">
+            <img src="https://www.newbalance.com/dw/image/v2/AAGI_PRD/on/demandware.static/-/Library-Sites-NBUS-NBCA/default/dw511734ef/images/page-designer/2025/Wayfinding/NB-4905_Multi_Tile_Desktop_3up_Men_Clothing1.jpg?sw=1616&sfrm=jpg"
+                alt="Man wearing white t-shirt and blue shorts" />
+            <div class="category-text">Clothing</div>
+        </div>
+        <div class="category-card" role="listitem" aria-label="Accessories category">
+            <img src="https://www.newbalance.com/dw/image/v2/AAGI_PRD/on/demandware.static/-/Library-Sites-NBUS-NBCA/default/dw088669ba/images/page-designer/2025/Wayfinding/NB-4905_Multi_Tile_Desktop_3up_Men_Accessories.jpg?sw=1616&sfrm=jpg"
+                alt="Black cap" />
+            <div class="category-text">Accessories</div>
+        </div>
+    </div>
+    <div class="buttons-row">
+        <button type="button" aria-label="Show Filters">
+            <!-- Filter icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M3 5h18v2H3V5zm4 6h10v2H7v-2zm6 6h-4v2h4v-2z" />
+            </svg>
+            Show Filters
+        </button>
+        <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort options">
+            Sort
+            <span class="sort-arrow"></span>
+        </button>
+    </div>
+
+    <!-- <section class="sec-1">
+        <button class="btn"><i class="fa-solid fa-sliders"></i> Show Filters</button>
+        <div class="dropdown">
+            <button class="btn">Sort ▼</button>
+            <div class="dropdown-content">
+                <a href="#">New Arrivals</a>
+                <a href="#">Price (Low-High)</a>
+                <a href="#">Price (High-Low)</a>
+                <a href="#">Most Popular</a>
+                <a href="#">Featured</a>
+                <a href="#">Availability</a>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Product Grid Example -->
+    <section class="products">
+        <div class="grid">
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/m108014f_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <p><b>Fresh Foam X 1080v14</b> <br> Men's Running <br>$164.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/ml574evw_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>Best seller</b></h6>
+                <p><b>574 Core</b> <br>Men's Lifestyle <br>$99.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/m880g15_nb_05_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <p><b>Fresh Foam X 880v15</b> <br>Men's Running<br>$139.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/m990gl6_nb_05_i?$pdpflexf22x$&qlt=80&fmt=webp&wid=880&hei=880">
+                </div>
+                <h6><b>Best seller</b></h6>
+                <p><b>Made in USA 990v6</b> <br> Men's Lifestyle <br>$199.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/u9060bpm_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>Back in stock</b></h6>
+                <p><b>9060</b> <br> Unisex Lifestyle<br>$124.99 - $149.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/mt53654ahh_nb_31_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>Boston Character T-Shirt </b> <br> Men's Shirts <br>$49.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/u991pr2_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>Made in UK 991v2 Grape Sorbet </b> <br> Unisex Lifestyle <br>$249.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/mt53818wt_nb_50_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>Shohei Memories Graphic T-Shirt</b> <br>Men's Shirts <br>$39.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/mch996s6_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>FuelCell 996v6</b> <br> Men's Tennis <br>$134.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/nm417lwg_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>NB Numeric Franky Villani 417 Low</b> <br> Unisex Skateboarding <br>$79.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/tshoac1_nb_05_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>FuelCell Ohtani 1 Trainer</b> <br>Men's Baseball <br>$119.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/lah01453gas_nb_03_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>Coming soon</b></h6>
+                <p><b>'47 Hitch with Rope Hat</b> <br>Unisex Hats<br>$37.99</p>>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container"><img
+                        src="https://nb.scene7.com/is/image/NB/ms53610mhb_nb_71_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>In Game Printed 7" Mesh Short</b> <br>Men's Shorts<br>$54.99 <br> <s>$29.99</s></p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/bb550utw_nb_05_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <h6><b>New</b></h6>
+                <p><b>550</b> <br>Unisex Lifestyle <br>$109.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/u574spr_nb_05_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <p><b>574</b> <br>Unisex Lifestyle<br>$77.99 - $99.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+
+            <div class="box">
+                <div class="img-container">
+                    <img
+                        src="https://nb.scene7.com/is/image/NB/lab23199vti_nb_03_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440">
+                </div>
+                <p><b>Athletics Backpack</b> <br>Unisex Bags<br>$79.99</p>
+                <button class="btn-danger">Add to Cart</button>
+                <button class="btn-danger">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="signup">
+        <p>Be the first to know about new arrivals</p>
+        <button class="singupbtn"><b>Sign Up</b></button>
+    </div>
+
+    <footer>
+        <div class="footer-top">
+            <div>
+                <ul>
+                    <li><strong>Help</strong></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Start a return</a></li>
+                    <li><a href="#">Track your order</a></li>
+                    <li><a href="#">Size guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <ul>
+                    <li><strong>About Us</strong></li>
+                    <li><a href="#">Our purpose</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press box</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Fearlessly Independent</h4>
+                <img src="https://logoeps.com/wp-content/uploads/2012/05/new-balance-logo-vector-01.png" width="60">
+                <p class="small">Independent since 1906, we empower people through sport and craftsmanship.</p>
+                <div class="social">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
